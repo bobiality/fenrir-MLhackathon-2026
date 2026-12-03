@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Arena_Fire
+  m_Shader: {fileID: 4800000, guid: 62a3662ee3e6b9f4fbf971c6837e8e27, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _NoiseTex:
+        m_Texture: {fileID: 2800000, guid: 57c68fa9ed388ed4ba722a2d57267f93, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Intensity: 1
+    - _Rise: 1
+    - _Tall: 1.45
+    - _ViewFade: 0.12
+    - _Width: 1.7794615
+    m_Colors:
+    - _ColA: {r: 1, g: 0.9, b: 0.46, a: 1}
+    - _ColB: {r: 1, g: 0.47, b: 0.05, a: 1}
+    - _ColC: {r: 0.78, g: 0.1, b: 0.02, a: 1}
+    - _Near: {r: 0.9, g: 1.9, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

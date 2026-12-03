@@ -1,0 +1,22 @@
+===== Prefab Mode: Assets/OurTeam/Bot_v1_TriShield.prefab -> stage Bot_v1_TriShield
+  bumpers: 3
+  - Body_Shape1/Bumper_1_FrontPlow activeSelf True activeInHierarchy True lp(0, -0.004, 0.059) le(0, 0, 0)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(0, 0.082, 0.166) s(0.315, 0.112, 0.209)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(0, 0.082, 0.166) s(0.315, 0.112, 0.209)
+  - Body_Shape1/Bumper_2_FlankLeft activeSelf True activeInHierarchy True lp(-0.065, 0.033, 0.034) le(350, 255, 350)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(-0.2, 0.168, 0.013) s(0.431, 0.284, 0.534)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(-0.2, 0.168, 0.013) s(0.431, 0.284, 0.534)
+  - Body_Shape1/Bumper_3_FlankRight activeSelf True activeInHierarchy True lp(0.065, 0.033, 0.034) le(350, 105, 10)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(0.2, 0.168, 0.013) s(0.431, 0.284, 0.534)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(0.2, 0.168, 0.013) s(0.431, 0.284, 0.534)
+===== Prefab Mode: Assets/OurTeam/Bot_v1_SideSkirt.prefab -> stage Bot_v1_SideSkirt
+  bumpers: 3
+  - Body_Shape1/Bumper_1_FrontPlow activeSelf True activeInHierarchy True lp(0, -0.004, 0.059) le(0, 0, 0)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(0, 0.082, 0.166) s(0.315, 0.112, 0.209)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(0, 0.082, 0.166) s(0.315, 0.112, 0.209)
+  - Body_Shape1/Bumper_2_FlankLeft activeSelf True activeInHierarchy True lp(-0.052, 0.041, 0.045) le(350, 270, 0)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(-0.188, 0.177, 0.045) s(0.322, 0.209, 0.45)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(-0.188, 0.177, 0.045) s(0.322, 0.209, 0.45)
+  - Body_Shape1/Bumper_3_FlankRight activeSelf True activeInHierarchy True lp(0.052, 0.041, 0.045) le(350, 90, 0)
+      renderer bumper_shape layer 8 enabled True active True mat Lit worldAABB c(0.188, 0.177, 0.045) s(0.322, 0.209, 0.45)
+      renderer bumper_shape (1) layer 6 enabled True active True mat BrightWhite worldAABB c(0.188, 0.177, 0.045) s(0.322, 0.209, 0.45)

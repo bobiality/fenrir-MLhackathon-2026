@@ -1,0 +1,30 @@
+behaviors:
+  RobotAgent:
+    trainer_type: ppo
+    threaded: false
+    hyperparameters:
+      batch_size: 4096
+      buffer_size: 122880   # c4-highcpu-96, 30 envs
+      learning_rate: 1.0e-4
+      beta: 3.0e-4
+      epsilon: 0.15
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: linear
+      beta_schedule: constant
+      epsilon_schedule: linear
+    network_settings:
+      normalize: true
+      hidden_units: 256
+      num_layers: 2
+      vis_encode_type: simple
+    reward_signals:
+      extrinsic:
+        gamma: 0.995
+        strength: 1.0
+    keep_checkpoints: 40
+    checkpoint_interval: 500000
+    max_steps: 8000000
+    time_horizon: 128
+    summary_freq: 20000
+    # Stage 4D (2026-11-29 13:00 CET): re-init from s3h3_38M, 96 vCPU / 30 envs, LR 1e-4 + epsilon 0.15 annealed linearly to 0 over 8M (cut from 12M at 13:08 CET for the deadline) (ends stable), beta 3e-4, same pool Linux_S4_Gauntlet

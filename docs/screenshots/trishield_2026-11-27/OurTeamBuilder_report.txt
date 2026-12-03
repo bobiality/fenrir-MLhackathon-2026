@@ -1,0 +1,224 @@
+OurTeamBuilder report — 2026-11-27 22:02:54, Unity 6000.6.6f1
+No component is added to any prefab; only transforms and serialized settings of template/Base Shapes objects change.
+Model: no .onnx under Assets/Training Results matches vector 10x3=30 + camera 32x32x6; model left empty, so 'No trained model assigned' is the one expected validator error until a model is trained for this setup.
+  checked: Assets/Training Results/RobotAgent_1/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotAgent_2/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotAgent_3/RobotAgent/RobotAgent-180147.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotAgent_3/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotAgent_4/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 10) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotApproach_BC_01/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotApproach_BC_TrainingMoves_02/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+  checked: Assets/Training Results/RobotApproach_NoBC_02/RobotAgent.onnx inputs [obs_0(d0, 3, 32, 32) obs_1(d0, 7) action_masks(d0, 2)]
+
+==================== Bot_v1_TriShield
+Parts: Body_Shape1 (most compact body), Wheels_Shape2 (narrowest wheels), Arm_Shape1 (longest straight post), 3x Bumper_Shape1.
+Wheel-body limit 0.029 m (DefaultOverlap + 0.02).
+Body: body_shape (+view) scale 0.75; parent Body_Shape1 and battery stay 1.0. Body AABB min(-0.0971, 0.018, -0.1631) max(0.0971, 0.1139, 0.1049).
+Wheels: scale 0.75 (+view) at the fixed pose; body penetration L 6.8 mm / R 6.8 mm (need >= 2 mm, limit 29 mm).
+Arm: armbase + weapon (+visualA/B) x1.25 about the pivot. Post (arm space) y -0.026..0.441, z -0.025..0.03; hammer head y 0.271..0.414, z 0.023..0.185 (points forward when raised, down at rest). Weapon->armbase penetration 2.7 mm.
+Arm pivot (body space) (0, 0.0683, 0.11): most forward spot where the post stands on the body top; armbase->body penetration 4 mm (push-out dir (0, 0.7605, 0.6493)), raised post spans robot y 0.042..0.509.
+Bumper 1 front plow: Bumper_Shape1 x1.25, yaw 0, shift (-1.47, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 67 valid poses, chose lowest-then-most-forward. Bottom y 0.002, front z 0.317, width 0.45; body pen 5.9 mm, wheel pen 2.8 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7837, buried body x24, overlaps plow x8, body pen x6)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7868, body pen x7)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7860, bottom # x15)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7875)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x35297, buried body x3270, body pen x2604, bottom # x1010, overlaps plow x694)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38432, body pen x2715, buried body x1268, overlaps plow x408, bottom # x46, overlaps other x6)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x36589, buried body x3145, body pen x1301, bottom # x1136, overlaps plow x681, hidden reach x23)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x39843, body pen x1494, buried body x1021, overlaps plow x366, bottom # x104, hidden reach x47)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x31117, bottom # x6046, buried body x4046, body pen x1187, overlaps plow x362, hidden reach x117)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38280, bottom # x1866, buried body x1473, body pen x813, hidden reach x255, overlaps plow x188)
+  -> no visible, non-overlapping flank pose next to a x1.25 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x1.125, yaw 0, shift (-2.94, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 69 valid poses, chose lowest-then-most-forward. Bottom y 0.001, front z 0.301, width 0.405; body pen 5.2 mm, wheel pen 2 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7837, buried body x24, overlaps plow x8, body pen x6)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7868, body pen x7)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7860, bottom # x15)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7875)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x35297, buried body x3270, body pen x2604, bottom # x1010, overlaps plow x673, overlaps other x21)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38432, body pen x2715, buried body x1268, overlaps plow x395, bottom # x46, overlaps other x19)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x36589, buried body x3145, body pen x1301, bottom # x1136, overlaps plow x676, hidden reach x23)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x39843, body pen x1494, buried body x1021, overlaps plow x347, bottom # x104, hidden reach x47)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x31117, bottom # x6046, buried body x4046, body pen x1187, overlaps plow x362, hidden reach x117)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38280, bottom # x1866, buried body x1473, body pen x813, hidden reach x255, overlaps plow x188)
+  -> no visible, non-overlapping flank pose next to a x1.125 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x1, yaw 0, shift (-4.4, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 70 valid poses, chose lowest-then-most-forward. Bottom y 0.001, front z 0.286, width 0.36; body pen 4.4 mm, wheel pen 1.3 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7837, buried body x24, overlaps plow x8, body pen x6)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7868, body pen x7)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7860, bottom # x15)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 7875 (rejections: wheel pen x7875)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x35297, buried body x3270, body pen x2604, bottom # x1010, overlaps plow x624, overlaps other x70)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38432, body pen x2715, buried body x1268, overlaps plow x326, overlaps other x88, bottom # x46)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x36589, buried body x3145, body pen x1301, bottom # x1136, overlaps plow x664, hidden reach x23)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x39843, body pen x1494, buried body x1021, overlaps plow x334, bottom # x104, hidden reach x47)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x31117, bottom # x6046, buried body x4046, body pen x1187, overlaps plow x355, hidden reach x117)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 42875 (rejections: wheel pen x38280, bottom # x1866, buried body x1473, body pen x813, hidden reach x255, overlaps plow x176)
+  -> no visible, non-overlapping flank pose next to a x1 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x0.875, yaw 0, shift (-5.87, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 75 valid poses, chose lowest-then-most-forward. Bottom y 0, front z 0.27, width 0.315; body pen 3.7 mm, wheel pen 0.5 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 0 valid of 2401 (rejections: wheel pen x2401)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±105/±107.5/±110/±112.5/±115/±117.5/±120: 6 valid of 7875
+Bumpers 2/3 flank shields (fallback pass): Bumper_Shape1 x1.25, yaw ±105, tilt -10, roll -10, shift (-5.87, 3.09, 4.45) cm along collider axes (limit ±(5.97, 3.19, 9) cm), right = exact mirror of left. Left AABB min(-0.3847, 0.046, -0.2461) max(-0.0041, 0.2199, 0.214); body pen L 7.4 mm R 7.4 mm; max wheel pen 23.5 mm (limit 31.2 mm); visible L 93 % R 93 % of surface, reaches 238.1 mm past the wheel side (x ±0.147); flank->plow 0 mm, flank->flank 0 mm; exposure arm 0°: body up, battery up; arm 45°: body up, battery up; arm 90°: body up, battery up.
+Battery (+view): moved (0, -4.9, 4.9) cm (lower + forward, limit ±5 cm/axis), size unchanged; AABB y 0.054..0.156, z -0.199..-0.052; exposure arm 0°: body up, battery up; arm 45°: body up, battery up; arm 90°: body up, battery up.
+Sensors: ProximityRays Wide + Long + ButtSensorReciever at body-space (0.02, 0.035, 0.115) (embedded in the front plow hull like ReferenceBot: rays start inside it, so it is never self-hit); 2324 of 24543 grid points had zero own hits with the arm raised; chosen one has 0 arm hits summed over rest states 60/75/90°.
+Camera: local (0, 0.56, 0.1), pitch 10° down, fov 90, anchor dist 51.5 mm, cullingMask = RobotView only; 531 of 1734 poses show 0 body/bumper/wheel pixels; chosen at 32×32 own arm pixels across sweep: [0°: 0, 45°: 20, 60°: 0, 75°: 14, 90°: 0] (of 1024).
+Agent: BehaviorName RobotAgent, VectorObservationSize 10, StackedVectors 3, model none; DecisionPeriod 2 (+actions between); CameraSensor 32x32 RGB, stacks 2. RobotAgent.sensors = [Wide Proximity, Wide Rayinfo, Long Proximity, Long Rayinfo, ButtSensor, Body VelocityForwards, Arm Angle].
+  [built] exposure arm 0°: body OK via up, battery OK via up
+  [built] exposure arm 45°: body OK via up, battery OK via up
+  [built] exposure arm 90°: body OK via up, battery OK via up
+  [built] exposure body first hits: target 'Body_Shape1/body_shape' aim (0, 0.066, -0.0291): up=Body_Shape1/body_shape, front=Body_Shape1/Bumper_1_FrontPlow/bumper_shape, rear=Body_Shape1/battery_shape, right=Wheels Right/Wheels_Shape2/wheels_shape, left=Wheels Left/Wheels_Shape2/wheels_shape, up+front=Body_Shape1/Arm_Hammer/arm_weapon_shape, up+rear=Body_Shape1/battery_shape
+  [built] poses (robot space): root (0, 0.026, 0) rot (0, 0, 0); battery centre (0, 0.1049, -0.1254); body centre (0, 0.066, -0.0291); wide (0.02, 0.035, 0.115), long (0.02, 0.035, 0.115), butt (0.02, 0.035, 0.115); arm (0, 0.0683, 0.11)
+  [built] armbase->body 4 mm, weapon->armbase 2.7 mm
+  [built] wheel 0: ->body 6.8 mm, ->bumpers [0.5 mm, 23.5 mm, 0 mm]
+  [built] wheel 1: ->body 6.8 mm, ->bumpers [0.5 mm, 0 mm, 23.5 mm]
+  [built] Bumper_1_FrontPlow: ->body 3.7 mm, AABB min(-0.1575, 0.0001, 0.0611) max(0.1575, 0.1118, 0.2701), visible 79 %, reach past wheel side 11 mm
+  [built] Bumper_2_FlankLeft: ->body 5.9 mm, AABB min(-0.3847, 0.046, -0.2461) max(-0.0041, 0.2199, 0.214), visible 93 %, reach past wheel side 238.1 mm, ->other bumpers [0 mm, 0 mm]
+  [built] Bumper_3_FlankRight: ->body 5.9 mm, AABB min(0.0041, 0.046, -0.2461) max(0.3847, 0.2199, 0.214), visible 92 %, reach past wheel side 238.1 mm, ->other bumpers [0 mm, 0 mm]
+  [built] Wide rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [built] Long rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [built] ButtSensor lines of sight ahead (±60°, arm raised) blocked by own parts: 0 of 9
+  [built] battery RobotView: battery_shape (1) layer=6 mat=BrightBlue role=Battery
+  [built] camera at (0, 0.56, 0.1) pitch 10°, mask RobotView only, own pixels of 1024 — 0°: own 0 (non-arm 0); 45°: own 20 (non-arm 0); 60°: own 0 (non-arm 0); 75°: own 14 (non-arm 0); 90°: own 0 (non-arm 0)
+Bot_v1_TriShield in-memory RobotValidator: FAIL (1 errors, 0 warnings)
+  ERROR Model: No trained model assigned in Behavior Parameters.
+Saved Assets/OurTeam/Bot_v1_TriShield.prefab
+
+==================== Bot_v1_SideSkirt
+Parts: Body_Shape1 (most compact body), Wheels_Shape2 (narrowest wheels), Arm_Shape1 (longest straight post), 3x Bumper_Shape1.
+Wheel-body limit 0.029 m (DefaultOverlap + 0.02).
+Body: body_shape (+view) scale 0.75; parent Body_Shape1 and battery stay 1.0. Body AABB min(-0.0971, 0.018, -0.1631) max(0.0971, 0.1139, 0.1049).
+Wheels: scale 0.75 (+view) at the fixed pose; body penetration L 6.8 mm / R 6.8 mm (need >= 2 mm, limit 29 mm).
+Arm: armbase + weapon (+visualA/B) x1.25 about the pivot. Post (arm space) y -0.026..0.441, z -0.025..0.03; hammer head y 0.271..0.414, z 0.023..0.185 (points forward when raised, down at rest). Weapon->armbase penetration 2.7 mm.
+Arm pivot (body space) (0, 0.0683, 0.11): most forward spot where the post stands on the body top; armbase->body penetration 4 mm (push-out dir (0, 0.7605, 0.6493)), raised post spans robot y 0.042..0.509.
+Bumper 1 front plow: Bumper_Shape1 x1.25, yaw 0, shift (-1.47, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 67 valid poses, chose lowest-then-most-forward. Bottom y 0.002, front z 0.317, width 0.45; body pen 5.9 mm, wheel pen 2.8 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x336, body pen x7)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x329, body pen x14)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1070, body pen x35, buried body x17, overlaps plow x3)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1075, body pen x50)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1110, bottom # x8, overlaps plow x4, buried body x3)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1120, body pen x5)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4834, buried body x470, body pen x403, bottom # x316, overlaps plow x100, hidden reach x2)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5420, body pen x420, buried body x189, overlaps plow x65, bottom # x31)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5125, buried body x453, bottom # x265, body pen x164, overlaps plow x106, hidden reach x12)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5704, body pen x178, buried body x161, overlaps plow x53, bottom # x19, hidden reach x10)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4408, bottom # x839, buried body x623, body pen x157, overlaps plow x60, hidden reach x38)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5446, bottom # x278, buried body x227, body pen x91, hidden reach x42, overlaps plow x41)
+  -> no visible, non-overlapping flank pose next to a x1.25 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x1.125, yaw 0, shift (-2.94, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 69 valid poses, chose lowest-then-most-forward. Bottom y 0.001, front z 0.301, width 0.405; body pen 5.2 mm, wheel pen 2 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x336, body pen x7)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x329, body pen x14)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1070, body pen x35, buried body x17, overlaps plow x3)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1075, body pen x50)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1110, bottom # x8, overlaps plow x4, buried body x3)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1120, body pen x5)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4834, buried body x470, body pen x403, bottom # x316, overlaps plow x97, overlaps other x3)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5420, body pen x420, buried body x189, overlaps plow x59, bottom # x31, overlaps other x6)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5125, buried body x453, bottom # x265, body pen x164, overlaps plow x105, hidden reach x12)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5704, body pen x178, buried body x161, overlaps plow x51, bottom # x19, hidden reach x10)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4408, bottom # x839, buried body x623, body pen x157, overlaps plow x60, hidden reach x38)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5446, bottom # x278, buried body x227, body pen x91, hidden reach x42, overlaps plow x41)
+  -> no visible, non-overlapping flank pose next to a x1.125 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x1, yaw 0, shift (-4.4, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 70 valid poses, chose lowest-then-most-forward. Bottom y 0.001, front z 0.286, width 0.36; body pen 4.4 mm, wheel pen 1.3 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x336, body pen x7)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x329, body pen x14)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1070, body pen x35, buried body x17, overlaps plow x3)
+Flank search 6: Bumper_Shape2 x1.25 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1075, body pen x50)
+Flank search 7: Bumper_Shape1 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1110, bottom # x8, overlaps plow x4, buried body x3)
+Flank search 8: Bumper_Shape2 x1 at mild-tilt requested yaw ±90: 0 valid of 1125 (rejections: wheel pen x1120, body pen x5)
+Flank search 9: Bumper_Shape1 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4834, buried body x470, body pen x403, bottom # x316, overlaps plow x91, overlaps other x9)
+Flank search 10: Bumper_Shape2 x1.25 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5420, body pen x420, buried body x189, overlaps plow x57, bottom # x31, overlaps other x8)
+Flank search 11: Bumper_Shape1 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5125, buried body x453, bottom # x265, body pen x164, overlaps plow x101, hidden reach x12)
+Flank search 12: Bumper_Shape2 x1 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5704, body pen x178, buried body x161, overlaps plow x50, bottom # x19, hidden reach x10)
+Flank search 13: Bumper_Shape1 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x4408, bottom # x839, buried body x623, body pen x157, overlaps plow x60, hidden reach x38)
+Flank search 14: Bumper_Shape2 x0.75 at tilted requested yaw ±90: 0 valid of 6125 (rejections: wheel pen x5446, bottom # x278, buried body x227, body pen x91, hidden reach x42, overlaps plow x39)
+  -> no visible, non-overlapping flank pose next to a x1 plow; trying a narrower plow.
+Bumper 1 front plow: Bumper_Shape1 x0.875, yaw 0, shift (-5.87, -0.39, 0) cm along its collider axes (limit ±(5.97, 3.19, 9) cm); 75 valid poses, chose lowest-then-most-forward. Bottom y 0, front z 0.27, width 0.315; body pen 3.7 mm, wheel pen 0.5 mm (limit 31.2 mm).
+Flank search 1: Bumper_Shape1 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x336, body pen x7)
+Flank search 2: Bumper_Shape2 x1.25 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x329, body pen x14)
+Flank search 3: Bumper_Shape1 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 4: Bumper_Shape2 x1 at flat requested yaw ±90: 0 valid of 343 (rejections: wheel pen x343)
+Flank search 5: Bumper_Shape1 x1.25 at mild-tilt requested yaw ±90: 1 valid of 1125
+Bumpers 2/3 flank shields (fallback pass): Bumper_Shape1 x1.25, yaw ±90, tilt -10, roll 0, shift (-5.87, 3.09, 4.45) cm along collider axes (limit ±(5.97, 3.19, 9) cm), right = exact mirror of left. Left AABB min(-0.3486, 0.0846, -0.1805) max(-0.0271, 0.204, 0.2695); body pen L 9.2 mm R 9.2 mm; max wheel pen 27.5 mm (limit 31.2 mm); visible L 92 % R 93 % of surface, reaches 202.1 mm past the wheel side (x ±0.147); flank->plow 0 mm, flank->flank 0 mm; exposure arm 0°: body up, battery up; arm 45°: body up, battery up; arm 90°: body up, battery up.
+Battery (+view): moved (0, -4.9, 4.9) cm (lower + forward, limit ±5 cm/axis), size unchanged; AABB y 0.054..0.156, z -0.199..-0.052; exposure arm 0°: body up, battery up; arm 45°: body up, battery up; arm 90°: body up, battery up.
+Sensors: ProximityRays Wide + Long + ButtSensorReciever at body-space (0.02, 0.035, 0.115) (embedded in the front plow hull like ReferenceBot: rays start inside it, so it is never self-hit); 2320 of 24543 grid points had zero own hits with the arm raised; chosen one has 0 arm hits summed over rest states 60/75/90°.
+Camera: local (0, 0.56, 0.1), pitch 10° down, fov 90, anchor dist 51.5 mm, cullingMask = RobotView only; 463 of 1764 poses show 0 body/bumper/wheel pixels; chosen at 32×32 own arm pixels across sweep: [0°: 0, 45°: 20, 60°: 0, 75°: 14, 90°: 0] (of 1024).
+Agent: BehaviorName RobotAgent, VectorObservationSize 10, StackedVectors 3, model none; DecisionPeriod 2 (+actions between); CameraSensor 32x32 RGB, stacks 2. RobotAgent.sensors = [Wide Proximity, Wide Rayinfo, Long Proximity, Long Rayinfo, ButtSensor, Body VelocityForwards, Arm Angle].
+  [built] exposure arm 0°: body OK via up, battery OK via up
+  [built] exposure arm 45°: body OK via up, battery OK via up
+  [built] exposure arm 90°: body OK via up, battery OK via up
+  [built] exposure body first hits: target 'Body_Shape1/body_shape' aim (0, 0.066, -0.0291): up=Body_Shape1/body_shape, front=Body_Shape1/Bumper_1_FrontPlow/bumper_shape, rear=Body_Shape1/battery_shape, right=Wheels Right/Wheels_Shape2/wheels_shape, left=Wheels Left/Wheels_Shape2/wheels_shape, up+front=Body_Shape1/Arm_Hammer/arm_weapon_shape, up+rear=Body_Shape1/battery_shape
+  [built] poses (robot space): root (0, 0.026, 0) rot (0, 0, 0); battery centre (0, 0.1049, -0.1254); body centre (0, 0.066, -0.0291); wide (0.02, 0.035, 0.115), long (0.02, 0.035, 0.115), butt (0.02, 0.035, 0.115); arm (0, 0.0683, 0.11)
+  [built] armbase->body 4 mm, weapon->armbase 2.7 mm
+  [built] wheel 0: ->body 6.8 mm, ->bumpers [0.5 mm, 27.5 mm, 0 mm]
+  [built] wheel 1: ->body 6.8 mm, ->bumpers [0.5 mm, 0 mm, 27.5 mm]
+  [built] Bumper_1_FrontPlow: ->body 3.7 mm, AABB min(-0.1575, 0.0001, 0.0611) max(0.1575, 0.1118, 0.2701), visible 79 %, reach past wheel side 11 mm
+  [built] Bumper_2_FlankLeft: ->body 5.6 mm, AABB min(-0.3486, 0.0846, -0.1805) max(-0.0271, 0.204, 0.2695), visible 93 %, reach past wheel side 202.1 mm, ->other bumpers [0 mm, 0 mm]
+  [built] Bumper_3_FlankRight: ->body 5.6 mm, AABB min(0.0271, 0.0846, -0.1805) max(0.3486, 0.204, 0.2695), visible 93 %, reach past wheel side 202.1 mm, ->other bumpers [0 mm, 0 mm]
+  [built] Wide rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [built] Long rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [built] ButtSensor lines of sight ahead (±60°, arm raised) blocked by own parts: 0 of 9
+  [built] battery RobotView: battery_shape (1) layer=6 mat=BrightBlue role=Battery
+  [built] camera at (0, 0.56, 0.1) pitch 10°, mask RobotView only, own pixels of 1024 — 0°: own 0 (non-arm 0); 45°: own 20 (non-arm 0); 60°: own 0 (non-arm 0); 75°: own 14 (non-arm 0); 90°: own 0 (non-arm 0)
+Bot_v1_SideSkirt in-memory RobotValidator: FAIL (1 errors, 0 warnings)
+  ERROR Model: No trained model assigned in Behavior Parameters.
+Saved Assets/OurTeam/Bot_v1_SideSkirt.prefab
+
+==================== SUMMARY (official TeamValidation.RobotCheck on the saved prefabs + our audit)
+Bot_v1_TriShield RobotCheck: FAIL (1 errors, 0 warnings)
+  ERROR Robot · Model: No trained model assigned in Behavior Parameters.
+  => Bot_v1_TriShield: OK (1 errors, 0 warnings; the only error is the expected 'No trained model assigned')
+  [saved] exposure arm 0°: body OK via up, battery OK via up
+  [saved] exposure arm 45°: body OK via up, battery OK via up
+  [saved] exposure arm 90°: body OK via up, battery OK via up
+  [saved] exposure body first hits: target 'Body_Shape1/body_shape' aim (0, 0.066, -0.0291): up=Body_Shape1/body_shape, front=Body_Shape1/Bumper_1_FrontPlow/bumper_shape, rear=Body_Shape1/battery_shape, right=Wheels Right/Wheels_Shape2/wheels_shape, left=Wheels Left/Wheels_Shape2/wheels_shape, up+front=Body_Shape1/Arm_Hammer/arm_weapon_shape, up+rear=Body_Shape1/battery_shape
+  [saved] poses (robot space): root (0, 0.026, 0) rot (0, 0, 0); battery centre (0, 0.1049, -0.1254); body centre (0, 0.066, -0.0291); wide (0.02, 0.035, 0.115), long (0.02, 0.035, 0.115), butt (0.02, 0.035, 0.115); arm (0, 0.0683, 0.11)
+  [saved] armbase->body 4 mm, weapon->armbase 2.7 mm
+  [saved] wheel 0: ->body 6.8 mm, ->bumpers [0.5 mm, 23.5 mm, 0 mm]
+  [saved] wheel 1: ->body 6.8 mm, ->bumpers [0.5 mm, 0 mm, 23.5 mm]
+  [saved] Bumper_1_FrontPlow: ->body 3.7 mm, AABB min(-0.1575, 0.0001, 0.0611) max(0.1575, 0.1118, 0.2701), visible 79 %, reach past wheel side 11 mm
+  [saved] Bumper_2_FlankLeft: ->body 5.9 mm, AABB min(-0.3847, 0.046, -0.2461) max(-0.0041, 0.2199, 0.214), visible 93 %, reach past wheel side 238.1 mm, ->other bumpers [0 mm, 0 mm]
+  [saved] Bumper_3_FlankRight: ->body 5.9 mm, AABB min(0.0041, 0.046, -0.2461) max(0.3847, 0.2199, 0.214), visible 92 %, reach past wheel side 238.1 mm, ->other bumpers [0 mm, 0 mm]
+  [saved] Wide rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [saved] Long rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [saved] ButtSensor lines of sight ahead (±60°, arm raised) blocked by own parts: 0 of 9
+  [saved] battery RobotView: battery_shape (1) layer=6 mat=BrightBlue role=Battery
+  [saved] camera at (0, 0.56, 0.1) pitch 10°, mask RobotView only, own pixels of 1024 — 0°: own 0 (non-arm 0); 45°: own 20 (non-arm 0); 60°: own 0 (non-arm 0); 75°: own 14 (non-arm 0); 90°: own 0 (non-arm 0)
+Bot_v1_SideSkirt RobotCheck: FAIL (1 errors, 0 warnings)
+  ERROR Robot · Model: No trained model assigned in Behavior Parameters.
+  => Bot_v1_SideSkirt: OK (1 errors, 0 warnings; the only error is the expected 'No trained model assigned')
+  [saved] exposure arm 0°: body OK via up, battery OK via up
+  [saved] exposure arm 45°: body OK via up, battery OK via up
+  [saved] exposure arm 90°: body OK via up, battery OK via up
+  [saved] exposure body first hits: target 'Body_Shape1/body_shape' aim (0, 0.066, -0.0291): up=Body_Shape1/body_shape, front=Body_Shape1/Bumper_1_FrontPlow/bumper_shape, rear=Body_Shape1/battery_shape, right=Wheels Right/Wheels_Shape2/wheels_shape, left=Wheels Left/Wheels_Shape2/wheels_shape, up+front=Body_Shape1/Arm_Hammer/arm_weapon_shape, up+rear=Body_Shape1/battery_shape
+  [saved] poses (robot space): root (0, 0.026, 0) rot (0, 0, 0); battery centre (0, 0.1049, -0.1254); body centre (0, 0.066, -0.0291); wide (0.02, 0.035, 0.115), long (0.02, 0.035, 0.115), butt (0.02, 0.035, 0.115); arm (0, 0.0683, 0.11)
+  [saved] armbase->body 4 mm, weapon->armbase 2.7 mm
+  [saved] wheel 0: ->body 6.8 mm, ->bumpers [0.5 mm, 27.5 mm, 0 mm]
+  [saved] wheel 1: ->body 6.8 mm, ->bumpers [0.5 mm, 0 mm, 27.5 mm]
+  [saved] Bumper_1_FrontPlow: ->body 3.7 mm, AABB min(-0.1575, 0.0001, 0.0611) max(0.1575, 0.1118, 0.2701), visible 79 %, reach past wheel side 11 mm
+  [saved] Bumper_2_FlankLeft: ->body 5.6 mm, AABB min(-0.3486, 0.0846, -0.1805) max(-0.0271, 0.204, 0.2695), visible 93 %, reach past wheel side 202.1 mm, ->other bumpers [0 mm, 0 mm]
+  [saved] Bumper_3_FlankRight: ->body 5.6 mm, AABB min(0.0271, 0.0846, -0.1805) max(0.3486, 0.204, 0.2695), visible 93 %, reach past wheel side 202.1 mm, ->other bumpers [0 mm, 0 mm]
+  [saved] Wide rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [saved] Long rays self-hits of 7 — 0°: arm 0, other 0; 45°: arm 0, other 0; 60°: arm 0, other 0; 75°: arm 0, other 0; 90°: arm 0, other 0
+  [saved] ButtSensor lines of sight ahead (±60°, arm raised) blocked by own parts: 0 of 9
+  [saved] battery RobotView: battery_shape (1) layer=6 mat=BrightBlue role=Battery
+  [saved] camera at (0, 0.56, 0.1) pitch 10°, mask RobotView only, own pixels of 1024 — 0°: own 0 (non-arm 0); 45°: own 20 (non-arm 0); 60°: own 0 (non-arm 0); 75°: own 14 (non-arm 0); 90°: own 0 (non-arm 0)
+Done in 73.8 s. (max Rigidbody actor drift corrected in preview scenes: 473.217 m)

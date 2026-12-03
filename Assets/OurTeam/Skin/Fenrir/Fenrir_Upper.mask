@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Fenrir_Upper
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Fenrir
+    m_Weight: 0
+  - m_Path: Fenrir_Gear
+    m_Weight: 0
+  - m_Path: Fenrir_Rig
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/tail1
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/tail1/tail2
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/tail1/tail2/tail3
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/tail1/tail2/tail3/FX_Tail
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/tail1/tail2/tail3/FX_Embers_Tail
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.L/shin.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.L/shin.L/foot.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.L/shin.L/foot.L/toes.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.R/shin.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.R/shin.R/foot.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/thigh.R/shin.R/foot.R/toes.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/pelvis/FX_Back
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine
+    m_Weight: 1
+  - m_Path: Fenrir_Rig/root/cog/spine/chest
+    m_Weight: 1
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck
+    m_Weight: 1
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head
+    m_Weight: 1
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/Eye_L_Fire
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/Eye_L_Cold
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/Eye_R_Fire
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/Eye_R_Cold
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/Eye_R_Cold/Patch
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/FX_Jaw_L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/FX_Jaw_R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/FX_Eye_L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/neck/head/FX_Eye_R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.L/forearm.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.L/forearm.L/paw.L
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.R/forearm.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/upperarm.R/forearm.R/paw.R
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/FX_Mane
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/FX_Embers
+    m_Weight: 0
+  - m_Path: Fenrir_Rig/root/cog/spine/chest/FX_Ignite
+    m_Weight: 0
+  - m_Path: Fenrir_Bound
+    m_Weight: 0
+  - m_Path: Fenrir_Ignite
+    m_Weight: 0
+  - m_Path: Fenrir_Gear_Cold
+    m_Weight: 0
